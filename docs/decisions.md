@@ -14,3 +14,6 @@ Every choice Claude asked Miren to make, with the answer. Newest first.
 | 2026-12-21 | Papers vs code | Overleaf paper repos sit **beside** this repo (not submodules) | Plain git, no submodule friction; generated files carry a code-commit stamp |
 | 2026-12-21 | Writing workflow | LaTeX in VS Code, synced to Overleaf via Git (Student plan) | Avoids the Overleaf web editor; supervisors still comment on Overleaf |
 | 2026-12-21 | Repo layout | Approved as proposed | |
+| 2026-12-21 | Overleaf link | Direct Overleaf Git clone (`git.overleaf.com`), not GitHub sync | Push goes straight to Overleaf; no manual sync clicks |
+| 2026-12-21 | Branches | Code repo: work pushed to `dev`, Miren merges to `main`. Paper repos: `main` only (Overleaf supports one branch) | Dashboard reads `dev` |
+| 2026-12-21 | Compiling the papers | Overleaf compiles; no local LaTeX install for now | Miren pastes compile errors when needed. Revisit mid-Jan (options: GitHub Actions build, or MiKTeX via winget) when tables and the 6-page limit matter |
