@@ -17,7 +17,12 @@ A contract is the agreed specification of one experiment. Nothing runs without o
 
 ## Naming
 
-`EXP-001-short-name.md`, numbered in order of creation. IDs are never reused.
+IDs follow Miren's plan, and an ID is never reused:
+- `S0`: setup shared by every arm (data, split, test target, metrics, seeds). Every arm inherits it.
+- `H1`, `H2`, …: hypothesis analyses that are not training runs.
+- `E1`–`E5`, `E5a`, …: experiment arms.
+
+The file name is `<ID>-short-name.md`.
 
 ## Starting a new contract
 
