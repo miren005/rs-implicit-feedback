@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-21T10:19:52+00:00",
+  "commit": "34138b1",
+  "contracts": {
+    "total": 7,
+    "draft": 7,
+    "approved": 0,
+    "running": 0,
+    "done": 0
+  },
+  "arms_done": 0,
+  "arms_total": 5,
+  "runs_done": 0,
+  "runs_total": null,
+  "refs": 0,
+  "paper_pages": null,
+  "thesis_pages": null
+}
