@@ -1,0 +1,8 @@
+# Pinned versions of the project environment (venv outside OneDrive: C:\Users\miren\.venvs\rsif).
+# numpy and pandas match the versions D0-D3 ran with. TensorFlow is added once the WSL2 environment exists.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+pyyaml
+matplotlib
+pytest

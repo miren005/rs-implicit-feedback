@@ -1,0 +1,84 @@
+# S0: shared setup for every arm (contracts/S0-shared-setup.md, approved 2026-12-23).
+# Arms (E1.yaml, ...) are merged on top of this file. Every value here is used by code; nothing is hidden in code.
+#
+# Deferred parameters are null. A run in mode "final" refuses to start while any is null.
+# A run in mode "dev" fills them from dev_values below; every dev value is recorded in the run snapshot as dev.
+
+contract: S0
+framework: tensorflow                  # Q9, Miren
+
+dataset:
+  name: goodreads
+  genre: poetry                        # Q1, Miren: start with poetry
+  interactions_file: goodreads_interactions_poetry.json.gz   # in <data_root>/raw (D0)
+  sha256: 65FB9777F5E482695F0E4B71EF9884F6A7E5AB31C224DABC7AE0C2DCD60E49DE
+  chunk_rows: 1000000
+  cache_dir: processed/S0              # in <data_root>; cleaned data is cached here (not in git)
+
+filters:                               # applied in this order; each logs what it removes
+  - name: valid_records                # DD-01
+    decision: DD-01
+    valid_date_range: ["2006-01-01", "2017-12-31"]
+  - name: year_window                  # DD-02: pending D2
+    decision: DD-02
+    years: null                        # deferred: [first, last] year of date_added
+  - name: explicit_users               # DD-03
+    decision: DD-03
+    scope: null                        # deferred: "dataset" (ratings/reviews in the loaded data) or "full_file" (D1 table)
+  - name: min_interactions             # S0 Q2
+    decision: S0-Q2
+    min_user: null                     # deferred (D4)
+    min_item: null                     # deferred (D4)
+    iterative: null                    # deferred (D4): repeat until stable (k-core) or one pass
+
+split:                                 # global time split
+  order_by: date_added                 # Q3, Miren
+  cutoff: null                         # deferred (Q4, D4): a date "YYYY-MM-DD" or {quantile: q}
+  validation: null                     # deferred (Q4, D4): a date or {quantile: q}; validation = [validation, cutoff)
+  unseen_test_items: null              # deferred (D4): "drop" or "keep" test items never seen in training
+  unseen_test_users: null              # deferred (D4): "drop" test users with no training interactions (no embedding)
+
+labels:
+  rating_date_rule: [date_updated, read_at]   # S0: a rating counts only if one of these is before the cutoff
+  maturity_days: null                  # deferred (Q12, D3): list, e.g. [5, 10, 20, 30]
+  immature_treatments: [default, downweight]  # Q13, Miren: run both
+  downweight: null                     # deferred: weight for immature interactions under "downweight"
+
+evaluation:
+  hit_rule: {min_rating: 4}            # S0: a hit is a held-out book rated 4 or 5
+  metrics: [ndcg@10, ndcg@20, recall@20, hr@10, coverage@20]
+  ranking: null                        # deferred (Q7, D4): "full" or {sampled: n_negatives}
+  mask_train_items: true               # standard: a user's training books are not ranked again
+  users_without_hits: null             # Q6, Miren: per arm (set in the arm's config)
+
+model:
+  backbone: null                       # deferred (Q8, Miren)
+
+tuning:
+  on_arm: E1                           # Q10, Miren
+  space: null                          # deferred: decided after first iterations
+
+statistics:
+  test: null                           # deferred (Q11, Miren)
+
+seeds: [1, 2, 3]                       # Q14, Miren: 3 in the sweep; 5 for the final table
+
+# ------------------------------------------------------------------ dev values
+# Used only in mode "dev", to test the pipeline before the analyses set the real values. Never reported.
+dev_values:
+  filters.year_window.years: null                  # no year restriction until DD-02
+  filters.explicit_users.scope: dataset
+  filters.min_interactions.min_user: 5
+  filters.min_interactions.min_item: 5
+  filters.min_interactions.iterative: true
+  split.cutoff: {quantile: 0.8}
+  split.validation: {quantile: 0.7}
+  split.unseen_test_items: drop
+  split.unseen_test_users: drop
+  labels.maturity_days: [10]
+  labels.downweight: 0.5
+  evaluation.ranking: full
+  evaluation.users_without_hits: exclude
+  model.backbone: null                             # still needed before training
+  tuning.space: null
+  statistics.test: null

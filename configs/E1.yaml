@@ -1,0 +1,19 @@
+# E1: baseline, every interaction is a plain positive (contracts/E1-baseline.md, approved 2026-12-22).
+# Merged on top of configs/S0.yaml. Only the training label (and arm-level choices) live here.
+
+contract: E1
+arm: E1
+
+labels:
+  policy: all_positive                 # E1 Q1, Miren: every interaction a user physically did (shelve, read, rate, review)
+
+sampling:
+  strategy: null                       # deferred (E1 Q2, Miren): e.g. uniform
+  ratio: null                          # deferred (E1 Q2): negatives per positive
+
+evaluation:
+  users_without_hits: null             # Q6, Miren: each arm decides "exclude" or "zero"
+
+dev_values:
+  sampling.strategy: uniform
+  sampling.ratio: 1
