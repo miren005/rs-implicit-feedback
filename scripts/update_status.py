@@ -52,9 +52,38 @@ def section(path: Path, heading: str) -> list[str]:
     return lines
 
 
+OPEN_TAG = "[open]"
+
+
+def is_open(question: dict, contract_status: str) -> bool:
+    """Which numbered questions still wait on Miren.
+
+    A contract's questions are answered when Miren approves it (only Miren sets `approved`), so:
+    - every question in a draft contract is open;
+    - in an approved, running or done contract a question is open only if its text carries the tag
+      "[open]", which marks a follow-up raised after approval.
+    """
+    return contract_status == "draft" or OPEN_TAG in question["text"].lower()
+
+
+def deferred_parameters(path: Path, contract_id: str) -> list[dict]:
+    """Rows of a `## Deferred parameters ...` table: | # | parameter | decided from |."""
+    rows = []
+    heading = next((l[3:].strip() for l in path.read_text(encoding="utf-8").splitlines()
+                    if l.startswith("## ") and l[3:].lower().startswith("deferred parameters")), None)
+    if heading is None:
+        return rows
+    for line in section(path, heading):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and cells[0].isdigit():
+            rows.append({"contract": contract_id, "n": int(cells[0]), "parameter": cells[1],
+                         "decided_from": cells[2], "file": f"contracts/{path.name}"})
+    return rows
+
+
 def open_questions(path: Path, contract_id: str) -> list[dict]:
     """Numbered items in a contract's Open questions section, verbatim (markdown bold removed).
-    Indented lines under an item are joined onto it. Whether an item is answered is left to Miren."""
+    Indented lines under an item are joined onto it. `is_open` decides which still wait on Miren."""
     items = []
     for line in section(path, "Open questions"):
         match = re.match(r"^(\d+)\.\s+(.*)", line)
@@ -80,7 +109,14 @@ def reading_list() -> list[str]:
 def main() -> None:
     paths = [p for p in sorted((REPO / "contracts").glob("*.md")) if not p.name.startswith(("_", "README"))]
     contracts = [front_matter(p) | {"file": f"contracts/{p.name}"} for p in paths]
-    questions = [q for p, c in zip(paths, contracts) for q in open_questions(p, c.get("id", p.stem))]
+    questions, answered = [], 0
+    for p, c in zip(paths, contracts):
+        for q in open_questions(p, c.get("id", p.stem)):
+            if is_open(q, c.get("status", "")):
+                questions.append(q)
+            else:
+                answered += 1
+    deferred = [d for p, c in zip(paths, contracts) for d in deferred_parameters(p, c.get("id", p.stem))]
     awaiting_approval = [
         {"contract": c.get("id"), "title": c.get("title"), "file": c["file"]}
         for c in contracts if c.get("status") == "draft"
@@ -108,8 +144,13 @@ def main() -> None:
         "thesis_pages": None,
         # For Miren: things waiting on a decision or action.
         "awaiting_approval": awaiting_approval,
+        # Open: questions in draft contracts, plus follow-ups tagged [open] in approved ones.
         "open_questions_count": len(questions),
         "open_questions": questions,
+        "answered_questions_count": answered,
+        # Values an approved contract left to a later analysis (S0 option 2): waiting on data, not on Miren.
+        "deferred_parameters_count": len(deferred),
+        "deferred_parameters": deferred,
         "to_read": to_read,
     }
     OUT.parent.mkdir(exist_ok=True)
