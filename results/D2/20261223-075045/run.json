@@ -1,0 +1,36 @@
+{
+  "contract": "D2",
+  "run_id": "20261223-075045",
+  "commit": "a3f70b4",
+  "started": "2026-12-23T07:50:45+00:00",
+  "seconds": 9560.4,
+  "config": {
+    "contract": "D2",
+    "full_file": "goodreads_interactions_dedup.json.gz",
+    "chunk_rows": 1000000,
+    "drop_invalid": true,
+    "valid_date_range": [
+      "2006-01-01",
+      "2017-12-31"
+    ],
+    "reviewed_definition": "review_text_incomplete_non_empty",
+    "year_from": "date_added",
+    "monthly": true,
+    "failures_by_column": true,
+    "quarterly": true
+  },
+  "input": {
+    "file": "goodreads_interactions_dedup.json.gz",
+    "sha256": "962EEB0D1564814A7760B274B0CBEDE76DBD24ABCD319F8D8EC5D3C802583ED9",
+    "rows": 228648342
+  },
+  "code_sha256": {
+    "scripts/d2_years.py": "AD8E4B2B443378A462A88F24927CA1377BD1E6036E923D285F6447744992701B",
+    "scripts/d1_users.py": "361830C6E1128314ACEF973C504B853722DEC44335B4D5D492614CD269A59053",
+    "scripts/d0_profile.py": "373EEDBED21D2EF786FD4D0188C19EC6B43969B4B688A1628952104E7DBB1BD4",
+    "configs/D2.yaml": "C4A408283970A0F174DEA42803884CFEAB1AE7931E7E57956B2FC6631066A10A"
+  },
+  "python": "3.12.10",
+  "pandas": "2.2.3",
+  "numpy": "1.26.4"
+}

@@ -1,0 +1,14 @@
+check,records
+date range: date_added,5147
+date range: date_updated,0
+date range: started_at,56681
+date range: read_at,1180720
+date range: date_added only (record fails nothing else),3897
+date range: date_updated only (record fails nothing else),0
+date range: started_at only (record fails nothing else),4650
+date range: read_at only (record fails nothing else),1124653
+read before started,3770
+updated before added,203278
+rated but not read,0
+invalid (any check),1392541
+"invalid, date_added outside the period",5147
