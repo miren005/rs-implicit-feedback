@@ -1,10 +1,10 @@
 # Data and large artefacts
-data/raw/*
-data/processed/*
-!data/**/.gitkeep
 results/**/checkpoints/
 results/**/*.pt
 results/**/predictions/
+# Dev runs use temporary dev_values: never committed, never reported
+results/**/*-dev/
+.pytest_cache/
 
 # References: PDFs stay local
 references/pdfs/*
@@ -23,3 +23,7 @@ Thumbs.db
 desktop.ini
 .vscode/*
 !.vscode/settings.json
+
+# Session transcripts and daily paper notes (local only)
+transcripts/
+
