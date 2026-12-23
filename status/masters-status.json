@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-21T10:19:52+00:00",
-  "commit": "34138b1",
+  "updated": "2026-12-23T10:05:24+00:00",
+  "commit": "2fc596f",
   "contracts": {
-    "total": 7,
-    "draft": 7,
-    "approved": 0,
+    "total": 12,
+    "draft": 2,
+    "approved": 10,
     "running": 0,
     "done": 0
   },
@@ -14,5 +14,294 @@
   "runs_total": null,
   "refs": 0,
   "paper_pages": null,
-  "thesis_pages": null
+  "thesis_pages": null,
+  "awaiting_approval": [
+    {
+      "contract": "E4",
+      "title": "Calculated ordinal mapping (levels fitted from training data)",
+      "file": "contracts/E4-calculated-ordinal.md"
+    },
+    {
+      "contract": "E5",
+      "title": "Training-time labelling from prior and post behaviour (Miren's method), with E5a control",
+      "file": "contracts/E5-training-time-labelling.md"
+    }
+  ],
+  "open_questions_count": 45,
+  "open_questions": [
+    {
+      "contract": "D0",
+      "n": 1,
+      "text": "Candidate k-core thresholds to simulate: proposed 5, 10, 20 (users and books alike). Miren: Accept",
+      "file": "contracts/D0-data-profile.md"
+    },
+    {
+      "contract": "D0",
+      "n": 2,
+      "text": "Candidate cutoff dates to simulate: proposed the dates at which 70%, 80% and 90% of interactions have happened. Miren: Accept",
+      "file": "contracts/D0-data-profile.md"
+    },
+    {
+      "contract": "D0",
+      "n": 3,
+      "text": "Maturity checkpoints: proposed 5, 10, 20, 30, 60, 90 days (your S0 grid plus longer, to see where it levels off). Miren: Accept",
+      "file": "contracts/D0-data-profile.md"
+    },
+    {
+      "contract": "D0",
+      "n": 4,
+      "text": "What counts as \"reviewed\": proposed non-empty review text. On Goodreads every shelf entry may carry a `review_id` even with no text, so `review_id` alone would overcount. D0 will report both counts so the difference is visible. Miren: Accept",
+      "file": "contracts/D0-data-profile.md"
+    },
+    {
+      "contract": "D1",
+      "n": 1,
+      "text": "Genre overlap: a book may sit in several genres, so the same user-book row can appear in several files. (a) de-duplicate user-book pairs across genre files while going through them, or (b) take net totals from the full de-duplicated file and use the genre files only for the per-genre breakdown? Proposed: (b).",
+      "file": "contracts/D1-users-all-genres.md"
+    },
+    {
+      "contract": "D1",
+      "n": 2,
+      "text": "Interaction types: shelved, read, rated, reviewed (as D0), plus flow counts? Proposed: yes.",
+      "file": "contracts/D1-users-all-genres.md"
+    },
+    {
+      "contract": "D1",
+      "n": 3,
+      "text": "\"Reviewed\": non-empty `review_text_incomplete` in the interactions files (D0: 155,414 vs 154,392 with full review text in poetry), avoiding several GB of review downloads? Proposed: yes.",
+      "file": "contracts/D1-users-all-genres.md"
+    },
+    {
+      "contract": "D1",
+      "n": 4,
+      "text": "Valid-record checks: as listed above?",
+      "file": "contracts/D1-users-all-genres.md"
+    },
+    {
+      "contract": "D2",
+      "n": 1,
+      "text": "Which date sets the year: `date_added` (proposed)? Alternatives: `date_updated`, or `read_at` for read records. Miren: Date Added sets the year",
+      "file": "contracts/D2-interactions-per-year.md"
+    },
+    {
+      "contract": "D2",
+      "n": 2,
+      "text": "Monthly breakdown (measure 2): include it? Miren: Yes include the monthly breakdown and quarterly as this will give me a view of seasonality of interactions that i can use later in further analyses",
+      "file": "contracts/D2-interactions-per-year.md"
+    },
+    {
+      "contract": "D2",
+      "n": 3,
+      "text": "Measure 3 (failures by date column): include it, so DD-01 can be checked? Miren: Yes",
+      "file": "contracts/D2-interactions-per-year.md"
+    },
+    {
+      "contract": "D3",
+      "n": 1,
+      "text": "Population: all DD-01-valid records with a DD-03 breakdown (proposed)? Or only DD-03 kept users? Miren: Go with all valid DD-01 records with DD-03 breakdown.",
+      "file": "contracts/D3-timestamp-audit.md"
+    },
+    {
+      "contract": "D3",
+      "n": 2,
+      "text": "Burst definition: same user and identical `date_added` second (proposed)? Also report same-minute bursts? Size bands proposed: 1, 2\u20139, 10\u201399, 100+. Miren: Let's just report same second, cause same minute maybe misleading. If same second ends up at zero, we would notice something.",
+      "file": "contracts/D3-timestamp-audit.md"
+    },
+    {
+      "contract": "D3",
+      "n": 3,
+      "text": "Fill-rate bands (measure 2): proposed 0%, 1\u201324%, 25\u201349%, 50\u201374%, 75\u201399%, 100%. Miren: Happy.",
+      "file": "contracts/D3-timestamp-audit.md"
+    },
+    {
+      "contract": "D3",
+      "n": 4,
+      "text": "Example timelines (measure 8): include them? If yes, how many users (proposed 6)? Drawn at random, or one from each fill-rate band? Miren: Draw 8 please.",
+      "file": "contracts/D3-timestamp-audit.md"
+    },
+    {
+      "contract": "D3",
+      "n": 5,
+      "text": "Same-day rule (measure 3): compare calendar days in the written offset (proposed), or in UTC? Miren: Go with proposed.",
+      "file": "contracts/D3-timestamp-audit.md"
+    },
+    {
+      "contract": "E1",
+      "n": 1,
+      "text": "Does \"every interaction\" include reviewed-only and to-read shelving? Is a low rating (1\u20132) still a positive here? Every interaction by a user is based on something they physcially did, explicit interactions are the ratings and reviews, implicit are the shelves and the reads.",
+      "file": "contracts/E1-baseline.md"
+    },
+    {
+      "contract": "E1",
+      "n": 2,
+      "text": "Negative sampling: uniform? How many negatives per positive? MirenL I need to look at the baseline models in my research and see how they chose it. You can look at my papers I've referenced in the ICAILY apaper to get an initial view.",
+      "file": "contracts/E1-baseline.md"
+    },
+    {
+      "contract": "E2",
+      "n": 1,
+      "text": "What counts as \"highly\": 4\u20135 (the same as the test target)",
+      "file": "contracts/E2-binary-explicit.md"
+    },
+    {
+      "contract": "E2",
+      "n": 2,
+      "text": "Unrated interactions (to-read, read-but-unrated): left out",
+      "file": "contracts/E2-binary-explicit.md"
+    },
+    {
+      "contract": "E2",
+      "n": 3,
+      "text": "Are untouched books also sampled as negatives, as in E1? Yes.",
+      "file": "contracts/E2-binary-explicit.md"
+    },
+    {
+      "contract": "E2",
+      "n": 4,
+      "text": "See S0's risk note: this arm's label is the test target's signal. Yes.",
+      "file": "contracts/E2-binary-explicit.md"
+    },
+    {
+      "contract": "E3",
+      "n": 1,
+      "text": "The levels: the exact list, their order and the value of each level. This is yours to set; it is the \"assumption\" the paper critiques. Miren: Please have a look at the papers ive referenced and see how they've done if it all this dataset and get back to me. Miren: I'd like to create values based on the following findings from the data: The lowest level is just shelved, the second level is read, but read within a certain time period of shelving, the third is read with a longer time period of shelving, the fourth is read before shelving. Increasing levels indicates higher preference. I havent decided the values yet. But those would be the 4 ordinal categories for now.",
+      "file": "contracts/E3-assumed-ordinal.md"
+    },
+    {
+      "contract": "E3",
+      "n": 2,
+      "text": "How levels enter training: graded targets (pointwise regression), or ordered pairs (pairwise, e.g. a higher level ranks above a lower one)? Each needs a different loss. Miren: Don't reference random papers without my consent. Used some of the training techniques shown in my referenced papers. If you cant find them, ask me and i will find the exact one.",
+      "file": "contracts/E3-assumed-ordinal.md"
+    },
+    {
+      "contract": "E3",
+      "n": 3,
+      "text": "Do ratings play a part in the levels (e.g. rated 1\u20132 below read-unrated)? No ratings are explicit signals, these will be used later on in another hypotheses test.",
+      "file": "contracts/E3-assumed-ordinal.md"
+    },
+    {
+      "contract": "E4",
+      "n": 1,
+      "text": "Fitting rule: P(rating \u2265 4 | state), mean rating per state, or something else? Per user, or global?",
+      "file": "contracts/E4-calculated-ordinal.md"
+    },
+    {
+      "contract": "E4",
+      "n": 2,
+      "text": "States without ratings (e.g. to-read): their weight can't be measured from their own ratings. How is it estimated? This is the crux of E4.",
+      "file": "contracts/E4-calculated-ordinal.md"
+    },
+    {
+      "contract": "E4",
+      "n": 3,
+      "text": "Is fitting restricted to the training period only? (This follows from the S0 rule that labels are resolved at training time and never use the test period.)",
+      "file": "contracts/E4-calculated-ordinal.md"
+    },
+    {
+      "contract": "E4",
+      "n": 4,
+      "text": "Same loss mechanism as E3 (E3 Q2)?",
+      "file": "contracts/E4-calculated-ordinal.md"
+    },
+    {
+      "contract": "E5",
+      "n": 1,
+      "text": "The scoring function: how prior and post behaviour combine into a label. This is your contribution, so the specification must come from you.",
+      "file": "contracts/E5-training-time-labelling.md"
+    },
+    {
+      "contract": "E5",
+      "n": 2,
+      "text": "Used as label, or as weight?",
+      "file": "contracts/E5-training-time-labelling.md"
+    },
+    {
+      "contract": "E5",
+      "n": 3,
+      "text": "Evidence window: how far before and after an interaction to look, measured in interactions or in time? Which lengths to ablate?",
+      "file": "contracts/E5-training-time-labelling.md"
+    },
+    {
+      "contract": "E5",
+      "n": 4,
+      "text": "Maturity window: E5 runs on the shared S0 sweep grid like every other arm (S0 Q12\u201314).",
+      "file": "contracts/E5-training-time-labelling.md"
+    },
+    {
+      "contract": "E5",
+      "n": 5,
+      "text": "Backbone: the same as E1\u2013E4, or a sequence model (SASRec, BERT4Rec, GRU4Rec)? That choice decides whether E5a is needed.",
+      "file": "contracts/E5-training-time-labelling.md"
+    },
+    {
+      "contract": "E5",
+      "n": 6,
+      "text": "Is tuning shared with E1, or separate for a different backbone?",
+      "file": "contracts/E5-training-time-labelling.md"
+    },
+    {
+      "contract": "H1",
+      "n": 1,
+      "text": "Define the implicit states.  format: implicit vs explicit - reading status vs ratings - reading status vs reviews - shelves vs ratings - shelves vs reviews",
+      "file": "contracts/H1-rating-spread.md"
+    },
+    {
+      "contract": "H1",
+      "n": 2,
+      "text": "Population: training data only, start with poetry genre as a baseline/control",
+      "file": "contracts/H1-rating-spread.md"
+    },
+    {
+      "contract": "H1",
+      "n": 3,
+      "text": "Figure form: Table, raw values and per-user normalised.",
+      "file": "contracts/H1-rating-spread.md"
+    },
+    {
+      "contract": "H1",
+      "n": 4,
+      "text": "Falsification criterion: tests A and B above, with provisional thresholds (90%, V = 0.1). Miren to confirm the final values.",
+      "file": "contracts/H1-rating-spread.md"
+    },
+    {
+      "contract": "H2",
+      "n": 1,
+      "text": "Downstream vs look-back. Look at both prior and post interactions in analysis to label the preference of any given implicit interaction where available.",
+      "file": "contracts/H2-downstream-patterns.md"
+    },
+    {
+      "contract": "H2",
+      "n": 2,
+      "text": "Define \"downstream behaviour\" and \"post-sequential patterns\" Prior behaviour is the presence of preference signals through explicit interactions (or a pattern of implicit interactions) prior to the current interaction, and visa versa for post-sequential patterns. What are the interactions of users post a certain action on similar content.",
+      "file": "contracts/H2-downstream-patterns.md"
+    },
+    {
+      "contract": "H2",
+      "n": 3,
+      "text": "Define \"more accurate determination of positivity\". Accurate against the reference of existing approaches to assuming user preference at the point of labelling an implicit interaction. Measured by typical recommender system performance metrics such as F1, Recall, Precision @K, NDCG, Hit Rate @K. K will be determined based on data size.",
+      "file": "contracts/H2-downstream-patterns.md"
+    },
+    {
+      "contract": "H2",
+      "n": 4,
+      "text": "Comparisons that test it. E5 vs E5a decides; E5 vs best of E1\u2013E4 is secondary (see falsification test).",
+      "file": "contracts/H2-downstream-patterns.md"
+    },
+    {
+      "contract": "H2",
+      "n": 5,
+      "text": "Falsification criterion: see falsification test above, with provisional thresholds (2% relative gain, p < 0.05). Miren to confirm the final values. The significance test should match S0 open question 11, so all arms use the same one.",
+      "file": "contracts/H2-downstream-patterns.md"
+    },
+    {
+      "contract": "H2",
+      "n": 6,
+      "text": "Population: same Goodreads subset as S0 and H1 (poetry as baseline)",
+      "file": "contracts/H2-downstream-patterns.md"
+    }
+  ],
+  "to_read": [
+    "Chapelle, O. \"Modeling Delayed Feedback in Display Advertising.\" KDD 2014.",
+    "Meng, Z., McCreadie, R., Macdonald, C., Ounis, I. \"Exploring Data Splitting Strategies for the Evaluation of Recommendation Models.\" RecSys 2020."
+  ]
 }

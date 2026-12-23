@@ -40,11 +40,52 @@ def git_commit() -> str | None:
         return None
 
 
+def section(path: Path, heading: str) -> list[str]:
+    """Lines under a `## heading` up to the next `## ` heading."""
+    lines, inside = [], False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            inside = line[3:].strip().lower() == heading.lower()
+            continue
+        if inside:
+            lines.append(line)
+    return lines
+
+
+def open_questions(path: Path, contract_id: str) -> list[dict]:
+    """Numbered items in a contract's Open questions section, verbatim (markdown bold removed).
+    Indented lines under an item are joined onto it. Whether an item is answered is left to Miren."""
+    items = []
+    for line in section(path, "Open questions"):
+        match = re.match(r"^(\d+)\.\s+(.*)", line)
+        if match:
+            items.append({"contract": contract_id, "n": int(match.group(1)), "text": match.group(2)})
+        elif items and line.strip():
+            items[-1]["text"] += " " + line.strip()
+    for item in items:
+        item["text"] = item["text"].replace("**", "").strip()
+        item["file"] = f"contracts/{path.name}"
+    return items
+
+
+def reading_list() -> list[str]:
+    """First column of each row in references/to-read.md."""
+    path = REPO / "references" / "to-read.md"
+    if not path.exists():
+        return []
+    rows = [l for l in path.read_text(encoding="utf-8").splitlines() if l.startswith("|")]
+    return [r.split("|")[1].strip() for r in rows[2:]]  # skip header and separator
+
+
 def main() -> None:
-    contracts = [
-        front_matter(p) for p in sorted((REPO / "contracts").glob("*.md"))
-        if not p.name.startswith(("_", "README"))
+    paths = [p for p in sorted((REPO / "contracts").glob("*.md")) if not p.name.startswith(("_", "README"))]
+    contracts = [front_matter(p) | {"file": f"contracts/{p.name}"} for p in paths]
+    questions = [q for p, c in zip(paths, contracts) for q in open_questions(p, c.get("id", p.stem))]
+    awaiting_approval = [
+        {"contract": c.get("id"), "title": c.get("title"), "file": c["file"]}
+        for c in contracts if c.get("status") == "draft"
     ]
+    to_read = reading_list()
     by_status = {s: sum(c.get("status") == s for c in contracts) for s in STATUSES}
     arms = [c for c in contracts if c.get("id", "").startswith("E")]
 
@@ -65,6 +106,11 @@ def main() -> None:
         "refs": refs,
         "paper_pages": None,  # needs a compiled PDF; papers compile on Overleaf for now
         "thesis_pages": None,
+        # For Miren: things waiting on a decision or action.
+        "awaiting_approval": awaiting_approval,
+        "open_questions_count": len(questions),
+        "open_questions": questions,
+        "to_read": to_read,
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
