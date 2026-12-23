@@ -23,7 +23,7 @@ In addition to the S0 outputs: E4's fitted levels compared with E3's assumed one
 ## Open questions
 1. **Fitting rule:** P(rating ≥ 4 | state), mean rating per state, or something else? Per user, or global?
 2. **States without ratings** (e.g. to-read): their weight can't be measured from their own ratings. How is it estimated? This is the crux of E4.
-3. Is fitting restricted to the training period only? (This follows from the S0 look-back rule.)
+3. Is fitting restricted to the training period only? (This follows from the S0 rule that labels are resolved at training time and never use the test period.)
 4. Same loss mechanism as E3 (E3 Q2)?
 
 ## Revisions
