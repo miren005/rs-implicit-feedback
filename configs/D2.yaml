@@ -1,0 +1,15 @@
+# D2: interactions per year (contracts/D2-interactions-per-year.md, approved 2026-12-23).
+
+contract: D2
+
+full_file: goodreads_interactions_dedup.json.gz
+chunk_rows: 1000000
+
+drop_invalid: true                               # DD-01 (docs/data-decisions.md)
+valid_date_range: ["2006-01-01", "2017-12-31"]   # same checks as D1 Q4
+reviewed_definition: review_text_incomplete_non_empty
+
+year_from: date_added      # Q1, Miren
+monthly: true              # Q2, Miren
+failures_by_column: true   # Q3, Miren
+quarterly: true           # Miren, Q2: monthly and quarterly, for seasonality

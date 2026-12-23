@@ -18,6 +18,7 @@ A contract is the agreed specification of one experiment. Nothing runs without o
 ## Naming
 
 IDs follow Miren's plan, and an ID is never reused:
+- `D0`, `D1`, …: data profiling, descriptive only, run before the setup is fixed.
 - `S0`: setup shared by every arm (data, split, test target, metrics, seeds). Every arm inherits it.
 - `H1`, `H2`, …: hypothesis analyses that are not training runs.
 - `E1`–`E5`, `E5a`, …: experiment arms.

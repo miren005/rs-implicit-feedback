@@ -1,0 +1,11 @@
+genre,rows,users,books,users not in full file,books not in full file
+children,10059349,542145,124082,0,0
+comics_graphic,7347630,342415,89411,0,0
+fantasy_paranormal,55397550,726932,258585,0,0
+history_biography,31479229,761215,302934,0,0
+mystery_thriller_crime,24799896,676075,219234,0,0
+poetry,2734350,377799,36514,0,0
+romance,42792856,655454,335447,0,0
+young_adult,34919254,644686,93398,0,0
+sum of genre files,209530114,,,,
+full file (net),228648342,876145,2360650,,

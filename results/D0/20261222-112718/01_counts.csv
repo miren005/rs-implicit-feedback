@@ -1,0 +1,7 @@
+quantity,count
+users,377799
+books (in interactions),36514
+books (metadata file),36514
+interactions (user-book rows),2734350
+review records (reviews file),154555
+review records with non-empty text,154392

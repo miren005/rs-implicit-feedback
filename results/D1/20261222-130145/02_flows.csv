@@ -1,0 +1,9 @@
+flow,pairs,share
+shelved only,116233227,0.5083493104883305
+shelved + reviewed,283912,0.0012416971735574624
+shelved + rated,0,0.0
+shelved + rated + reviewed,0,0.0
+shelved + read,7289664,0.03188155197731545
+shelved + read + reviewed,289990,0.0012682794787114617
+shelved + read + rated,88906302,0.3888342299897368
+shelved + read + rated + reviewed,15645247,0.06842493089234822

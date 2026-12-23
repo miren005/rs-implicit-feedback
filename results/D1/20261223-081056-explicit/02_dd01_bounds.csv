@@ -1,0 +1,5 @@
+quantity,count
+upper bound: kept on all records,818828
+lower bound: certain to keep a valid rating or review,817955
+at risk: every explicit record could be among the invalid ones,873
+valid records of at-risk users,219303

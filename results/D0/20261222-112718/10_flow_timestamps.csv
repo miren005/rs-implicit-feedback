@@ -1,0 +1,7 @@
+flow,pairs,date_added,date_updated,started_at,read_at,date_updated after date_added,expected timestamps,pairs with all expected,share with all expected
+shelved only,1417514,1417484,1417514,0,0,709516,date_added,1417484,0.9999788361878613
+shelved + read,81057,81057,81057,66185,38325,71155,"date_added, started_at, read_at",25889,0.319392526246962
+shelved + read + rated,1081387,1081376,1081387,173818,249581,546822,"date_added, started_at, read_at",167530,0.1549214111136901
+shelved + read + rated + reviewed,147672,147672,147672,74740,112020,146711,"date_added, started_at, read_at",73196,0.49566607075139496
+shelved + read + reviewed,3494,3494,3494,2195,3042,3436,"date_added, started_at, read_at",1867,0.5343445907269605
+shelved + reviewed,3226,3226,3226,0,0,2934,date_added,3226,1.0

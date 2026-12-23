@@ -1,0 +1,50 @@
+{
+  "contract": "D0",
+  "run_id": "20261222-112718",
+  "commit": "3ebadf2",
+  "started": "2026-12-22T11:27:18+00:00",
+  "seconds": 791.3,
+  "config": {
+    "contract": "D0",
+    "files": {
+      "interactions": {
+        "name": "goodreads_interactions_poetry.json.gz",
+        "sha256": "65FB9777F5E482695F0E4B71EF9884F6A7E5AB31C224DABC7AE0C2DCD60E49DE"
+      },
+      "reviews": {
+        "name": "goodreads_reviews_poetry.json.gz",
+        "sha256": "F0F1C8D403CB67328C801BDE6AE5C54CCCD937B80979FEFB042DEF044DF82B78"
+      },
+      "books": {
+        "name": "goodreads_books_poetry.json.gz",
+        "sha256": "11A71D924F245323AF8E0C16D9CC7B6BEEFB18CF155CB58434F8DC120FEBAAAB"
+      }
+    },
+    "kcore_thresholds": [
+      5,
+      10,
+      20
+    ],
+    "cutoff_quantiles": [
+      0.7,
+      0.8,
+      0.9
+    ],
+    "maturity_days": [
+      5,
+      10,
+      20,
+      30,
+      60,
+      90
+    ],
+    "reviewed_definition": "non_empty_text",
+    "cutoff_timestamp": "date_added",
+    "valid_date_range": [
+      "2006-01-01",
+      "2017-12-31"
+    ],
+    "high_rating": 4
+  },
+  "data_root": "C:/data/goodreads"
+}

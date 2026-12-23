@@ -1,0 +1,27 @@
+# D0: data profile of the Goodreads poetry subset. Every value here comes from the approved contract
+# (contracts/D0-data-profile.md) or is a stated assumption marked as such.
+
+contract: D0
+
+files:   # relative to data_root/raw (configs/paths.yaml); sha256 checked before profiling
+  interactions:
+    name: goodreads_interactions_poetry.json.gz
+    sha256: 65FB9777F5E482695F0E4B71EF9884F6A7E5AB31C224DABC7AE0C2DCD60E49DE
+  reviews:
+    name: goodreads_reviews_poetry.json.gz
+    sha256: F0F1C8D403CB67328C801BDE6AE5C54CCCD937B80979FEFB042DEF044DF82B78
+  books:
+    name: goodreads_books_poetry.json.gz
+    sha256: 11A71D924F245323AF8E0C16D9CC7B6BEEFB18CF155CB58434F8DC120FEBAAAB
+
+kcore_thresholds: [5, 10, 20]          # contract Q1 (accepted)
+cutoff_quantiles: [0.70, 0.80, 0.90]   # contract Q2 (accepted): share of interactions before the cutoff
+maturity_days: [5, 10, 20, 30, 60, 90] # contract Q3 (accepted)
+reviewed_definition: non_empty_text    # contract Q4 (accepted); review_id-only count reported alongside
+
+# Assumptions (Claude's, for Miren to check):
+cutoff_timestamp: date_added           # S0 Q3 is still open; D0 simulates cutoffs on date_added
+valid_date_range: ["2006-01-01", "2017-12-31"]  # Goodreads launched Jan 2007; data collected late 2017.
+                                                # Dates outside are counted as invalid (measure 3) and
+                                                # treated as missing in measures 4-8.
+high_rating: 4                         # S0 test target: rated 4 or 5

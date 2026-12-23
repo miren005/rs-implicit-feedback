@@ -1,0 +1,16 @@
+# D1: users across all Goodreads genres (contracts/D1-users-all-genres.md, approved 2026-12-22).
+
+contract: D1
+
+full_file: goodreads_interactions_dedup.json.gz   # Q1 (b): net totals come from the full de-duplicated file
+genres: [children, comics_graphic, fantasy_paranormal, history_biography,
+         mystery_thriller_crime, poetry, romance, young_adult]
+genre_file_pattern: goodreads_interactions_{genre}.json.gz   # per-genre breakdown only
+focus_genre: poetry        # summary reports how much of these users' activity lies elsewhere
+
+chunk_rows: 1000000        # rows parsed at a time from the full file (bounds RAM)
+
+valid_date_range: ["2006-01-01", "2017-12-31"]   # Q4, same as D0
+reviewed_definition: review_text_incomplete_non_empty   # Q3
+
+users_table: D1_users.csv.gz   # written to <data_root>/processed/ (no parquet library installed)

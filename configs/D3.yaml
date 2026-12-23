@@ -1,0 +1,31 @@
+# D3: timestamp audit (contracts/D3-timestamp-audit.md, approved 2026-12-23).
+
+contract: D3
+
+full_file: goodreads_interactions_dedup.json.gz
+chunk_rows: 1000000
+
+drop_invalid: true                               # DD-01 (docs/data-decisions.md)
+valid_date_range: ["2006-01-01", "2017-12-31"]   # same checks as D1 Q4
+reviewed_definition: review_text_incomplete_non_empty
+
+population: all_dd01_valid                       # Q1, Miren: all DD-01-valid records, with a DD-03 breakdown
+dd03:                                            # DD-03: keep users with at least one rating or review
+  users_table: D1_users.csv.gz                   # in <data_root>/processed, from D1
+  rule: rated > 0 or reviewed > 0
+
+year_from: date_added                            # as D2 (calendar year as written)
+same_day: written_offset                         # Q5, Miren: calendar day in each field's written offset
+
+gap_quantiles: [0.01, 0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95, 0.99]   # measure 4, from the contract
+
+burst:                                           # measure 5
+  definition: same user, identical date_added to the second   # Q2, Miren: same second only
+  size_bands: [1, 2, 10, 100]                    # lower edges: 1, 2-9, 10-99, 100+
+
+fill_rate_bands: [0.0, 0.01, 0.25, 0.50, 0.75, 1.0]   # Q3, Miren: 0%, 1-24%, 25-49%, 50-74%, 75-99%, 100%
+
+timelines:                                       # measure 8
+  n_users: 8                                     # Q4, Miren
+  draw: random among users with at least one DD-01-valid record
+  seed: 20261223

@@ -1,0 +1,20 @@
+{
+  "decision": "DD-03",
+  "run_id": "20261223-081056-explicit",
+  "commit": "3ebadf2",
+  "started": "2026-12-23T08:10:56+00:00",
+  "input": {
+    "file": "C:\\data\\goodreads\\processed\\D1_users.csv.gz",
+    "sha256": "5FA6598C2772BF22361EE1CA4A20C1C7806CE0A6B0077C25A63E9EB73AA30C68",
+    "rows": 876145,
+    "produced_by": "results/D1/20261222-130145 (scripts/d1_users.py)"
+  },
+  "rule": "keep user if rated > 0 or reviewed > 0 (D1 definitions)",
+  "code_sha256": {
+    "scripts/d1_explicit_users.py": "B063FE6BD2E10DE3092AD193C195CD1E27DC49DCFCEB371054F52AF68B023FED",
+    "scripts/d0_profile.py": "373EEDBED21D2EF786FD4D0188C19EC6B43969B4B688A1628952104E7DBB1BD4",
+    "configs/D1.yaml": "5262F32051F6065FE01DF365A6E4A759AEB9A75F96D4FE67CC1984F3D29A9E49"
+  },
+  "python": "3.12.10",
+  "pandas": "2.2.3"
+}

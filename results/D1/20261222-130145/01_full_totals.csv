@@ -1,0 +1,12 @@
+quantity,count
+users,876145
+books,2360650
+interactions,228648342
+read,112131203
+rated,104551549
+reviewed,16219149
+valid records,227255801
+fail_date_range,1189279
+fail_read_before_start,3770
+fail_updated_before_added,203278
+fail_rated_not_read,0

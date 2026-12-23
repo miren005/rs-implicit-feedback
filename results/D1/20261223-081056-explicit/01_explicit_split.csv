@@ -1,0 +1,4 @@
+group,users,interactions,read,rated,reviewed,valid,share of users,share of interactions
+all users,876145,228648342,112131203,104551549,16219149,227255801,1.0,1.0
+kept: >= 1 rating or review,818828,227542258,112028651,104551549,16219149,226154811,0.9346,0.9952
+removed: no rating and no review,57317,1106084,102552,0,0,1100990,0.0654,0.0048

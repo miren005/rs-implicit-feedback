@@ -1,0 +1,7 @@
+# Where large files live. Kept outside OneDrive so gigabytes of data and checkpoints are not synced.
+# Change these lines if you move the folders (or run on another machine, e.g. HPC).
+
+data_root: C:/data/goodreads        # raw/ (downloads, untouched) and processed/ (filtered subsets, splits)
+artefacts_root: C:/data/rsif-runs   # model checkpoints and predictions, one folder per run
+
+# Small outputs (metrics, tables, figures, logs) stay in the repo under results/ and are committed.
